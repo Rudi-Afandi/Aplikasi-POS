@@ -64,6 +64,10 @@ export default function Layout() {
         options={{ headerTitle: 'Catalogs' }}
       />
       <Stack.Screen
+        name="order-details/index"
+        options={{ headerTitle: 'Order Details' }}
+      />
+      <Stack.Screen
         name="history/index"
         options={{ headerTitle: 'History' }}
       />

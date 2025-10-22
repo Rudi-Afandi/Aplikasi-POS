@@ -1,10 +1,10 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { usePathname, useRouter } from 'expo-router';
-import { cn, Surface, useTheme } from 'heroui-native';
-import { useMemo } from 'react';
-import { Pressable, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AppText } from './app-text';
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { usePathname, useRouter } from "expo-router";
+import { cn, Surface, useTheme } from "heroui-native";
+import { useMemo } from "react";
+import { Pressable, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AppText } from "./app-text";
 
 type NavItem = {
   label: string;
@@ -16,43 +16,43 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   {
-    label: 'Dashboard',
-    match: '/',
-    route: '/',
-    icon: 'home-outline',
-    activeIcon: 'home',
+    label: "Dashboard",
+    match: "/",
+    route: "/",
+    icon: "home-outline",
+    activeIcon: "home",
   },
   {
-    label: 'Catalogs',
-    match: '/catalogs',
-    route: '/catalogs',
-    icon: 'albums-outline',
-    activeIcon: 'albums',
+    label: "Catalogs",
+    match: "/catalogs",
+    route: "/catalogs",
+    icon: "albums-outline",
+    activeIcon: "albums",
   },
   {
-    label: 'History',
-    match: '/history',
-    route: '/history',
-    icon: 'time-outline',
-    activeIcon: 'time',
+    label: "History",
+    match: "/history",
+    route: "/history",
+    icon: "time-outline",
+    activeIcon: "time",
   },
   {
-    label: 'Setting',
-    match: '/setting',
-    route: '/setting',
-    icon: 'settings-outline',
-    activeIcon: 'settings',
+    label: "Setting",
+    match: "/setting",
+    route: "/setting",
+    icon: "settings-outline",
+    activeIcon: "settings",
   },
 ];
 
 const normalizePath = (pathname: string) => {
   if (!pathname) {
-    return '/';
+    return "/";
   }
 
-  if (pathname.startsWith('/(home)')) {
-    const withoutGroup = pathname.replace('/(home)', '');
-    return withoutGroup.length === 0 ? '/' : withoutGroup;
+  if (pathname.startsWith("/(home)")) {
+    const withoutGroup = pathname.replace("/(home)", "");
+    return withoutGroup.length === 0 ? "/" : withoutGroup;
   }
 
   return pathname;
@@ -60,15 +60,15 @@ const normalizePath = (pathname: string) => {
 
 export const BottomNav = () => {
   const router = useRouter();
-  const pathname = normalizePath(usePathname() ?? '/');
+  const pathname = normalizePath(usePathname() ?? "/");
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
 
   const itemsToRender = useMemo(() => {
     return NAV_ITEMS.map((item) => {
-      const isRoot = item.match === '/';
+      const isRoot = item.match === "/";
       const isActive = isRoot
-        ? pathname === '/'
+        ? pathname === "/"
         : pathname === item.match || pathname.startsWith(`${item.match}/`);
 
       return {
@@ -90,7 +90,7 @@ export const BottomNav = () => {
     <View
       pointerEvents="box-none"
       style={{
-        position: 'absolute',
+        position: "absolute",
         left: 0,
         right: 0,
         bottom: 0,
@@ -99,10 +99,12 @@ export const BottomNav = () => {
         paddingTop: 8,
       }}
     >
-      <Surface className="flex-row items-center justify-between rounded-3xl border border-divider bg-panel/95 px-4 py-3">
+      <Surface className="flex-row items-center justify-between rounded-2xl border border-divider bg-panel/95 px-4 py-3">
         {itemsToRender.map((item) => {
           const iconName = item.isActive ? item.activeIcon : item.icon;
-          const iconColor = item.isActive ? colors.accent : colors.mutedForeground;
+          const iconColor = item.isActive
+            ? colors.accent
+            : colors.mutedForeground;
 
           return (
             <Pressable
@@ -118,8 +120,8 @@ export const BottomNav = () => {
               <Ionicons name={iconName} size={22} color={iconColor} />
               <AppText
                 className={cn(
-                  'text-xs font-medium',
-                  item.isActive ? 'text-accent' : 'text-muted-foreground'
+                  "text-xs font-medium",
+                  item.isActive ? "text-accent" : "text-muted-foreground",
                 )}
               >
                 {item.label}
